@@ -1,0 +1,452 @@
+$option-accent: #2f6fde;
+$option-accent-soft: #e6eefc;
+$option-line: #dfe0dc;
+$option-muted: #62666d;
+$option-background: #f6f6f4;
+
+.preset-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+
+  // A real radio, hidden visually but still focusable and announced.
+  .preset-option__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .preset-option__input:disabled ~ .preset-option__body {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .preset-option__input:checked ~ .preset-option__body {
+    border-color: $option-accent;
+    background: $option-accent-soft;
+  }
+
+  .preset-option__input:checked ~ .preset-option__body .preset-option__dot {
+    border-color: $option-accent;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $option-accent;
+    }
+  }
+
+  .preset-option__input:focus-visible ~ .preset-option__body {
+    outline: 2px solid $option-accent;
+    outline-offset: 2px;
+  }
+}
+
+.preset-option__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px 16px;
+  border: 1.5px solid $option-line;
+  border-radius: 14px;
+  background: $option-background;
+}
+
+.preset-option__head {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 10px;
+}
+
+.preset-option__dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid $option-muted;
+  border-radius: 50%;
+}
+
+.preset-option__title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.preset-option__tag {
+  padding: 2px 9px;
+  border: 1px solid $option-line;
+  border-radius: 999px;
+  background: #fff;
+  color: $option-muted;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.preset-option__points {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 3px;
+  margin: 0;
+  padding-left: 18px;
+  color: $option-muted;
+  font-size: 13.5px;
+}
+
+// Builder chrome, not app look values: a fixed light sketch, so it is not
+// driven by design values.
+$frame-color: #7f8081;
+$line-color: #dfe0dc;
+$paper-color: #fff;
+$skeleton-light: #d5e3fa;
+$skeleton-strong: #9cbcf1;
+$screen-background: #f1f5fc;
+
+.preset-preview {
+  // Shape values, Modern first; the Classic block below overrides them.
+  --surface-radius: 14px;
+  --media-radius: 10px;
+  --control-radius: 11px;
+  --button-radius: 999px;
+  --shadow-strength: 1;
+  --inset: 10px;
+  --gap: 8px;
+  --keyline: 0.5px;
+
+  position: relative;
+  box-sizing: content-box;
+  flex: none;
+  width: 220px;
+  overflow: hidden;
+  border: 7px solid $frame-color;
+  border-radius: 34px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  background: $screen-background;
+  color: $skeleton-light;
+  font-size: 11px;
+  line-height: 1.35;
+
+  // The phone notch.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    top: 6px;
+    left: 50%;
+    width: 64px;
+    height: 16px;
+    margin-left: -32px;
+    border-radius: 10px;
+    background: $frame-color;
+  }
+
+  &[data-preset='classic'] {
+    --surface-radius: 2px;
+    --media-radius: 2px;
+    --control-radius: 5px;
+    --button-radius: 5px;
+    --shadow-strength: 0;
+    --inset: 0px;
+    --gap: 0px;
+    --keyline: 0px;
+  }
+}
+
+// iPhone proportions.
+.preset-preview__screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+}
+
+.preset-preview__bar {
+  display: block;
+  height: 0.7em;
+  border-radius: 99px;
+  background: $skeleton-light;
+
+  &.is-strong {
+    background: $skeleton-strong;
+  }
+}
+
+.preset-preview__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding-top: 24px;
+  border-bottom: 0.5px solid $line-color;
+  background: $paper-color;
+}
+
+.preset-preview__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+  padding: var(--inset);
+  overflow: hidden;
+
+  [data-preset='modern'] > .preset-preview__screen > & {
+    padding-bottom: 64px;
+  }
+}
+
+.preset-preview__card {
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--keyline) solid $line-color;
+  border-radius: var(--surface-radius);
+  background: $paper-color;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, calc(0.09 * var(--shadow-strength)));
+
+  [data-preset='classic'] & {
+    border-bottom: 0.5px solid $line-color;
+  }
+}
+
+.preset-preview__chips {
+  display: flex;
+  flex: none;
+  gap: 6px;
+
+  u {
+    width: 3.8em;
+    height: 1.8em;
+    border: 0.5px solid $line-color;
+    border-radius: var(--button-radius);
+    background: $paper-color;
+    font-size: 0.9em;
+    text-decoration: none;
+
+    &.is-on {
+      border-color: $skeleton-strong;
+      background: $skeleton-strong;
+    }
+  }
+
+  [data-preset='classic'] & {
+    padding: 8px 10px;
+    border-bottom: 0.5px solid $line-color;
+    background: $paper-color;
+  }
+}
+
+.preset-preview__item {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.55em;
+}
+
+.preset-preview__thumb {
+  flex: none;
+  width: 4.6em;
+  height: 4.6em;
+  border-radius: var(--media-radius);
+  background: $skeleton-light;
+}
+
+.preset-preview__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6em;
+  min-width: 0;
+}
+
+.preset-preview__settings {
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.75em 0.9em;
+  }
+
+  > div + div {
+    border-top: 0.5px solid $line-color;
+  }
+
+  span {
+    flex: 1;
+  }
+}
+
+.preset-preview__switch {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  width: 2.9em;
+  height: 1.7em;
+  padding: 0.18em;
+  border-radius: 999px;
+  background: $skeleton-strong;
+
+  &::after {
+    content: '';
+    width: 1.34em;
+    height: 1.34em;
+    border-radius: 50%;
+    background: $paper-color;
+  }
+}
+
+.preset-preview__radio {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border: 1.5px solid $skeleton-light;
+  border-radius: 50%;
+
+  &.is-on {
+    border-color: $skeleton-strong;
+
+    &::after {
+      content: '';
+      width: 0.75em;
+      height: 0.75em;
+      border-radius: 50%;
+      background: $skeleton-strong;
+    }
+  }
+}
+
+.preset-preview__form {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+
+  [data-preset='classic'] & {
+    padding: 10px;
+  }
+}
+
+.preset-preview__field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 3.1em;
+  padding: 0 0.9em;
+  border: 1px solid $line-color;
+  border-radius: var(--control-radius);
+  background: $paper-color;
+}
+
+.preset-preview__button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 3.1em;
+  border-radius: var(--button-radius);
+  background: $skeleton-strong;
+
+  .preset-preview__bar {
+    background: $paper-color;
+  }
+}
+
+.preset-preview__tab-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  background: $paper-color;
+  color: $skeleton-light;
+  font-size: 1.35em;
+
+  b {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 32px;
+    border-radius: 999px;
+    font-weight: 400;
+  }
+
+  i {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 3px;
+    background: currentColor;
+  }
+
+  [data-preset='modern'] & {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    left: 14px;
+    height: 42px;
+    border: 0.5px solid $line-color;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+
+    b.is-on {
+      background: #f3f7fd;
+      color: $skeleton-strong;
+    }
+  }
+
+  [data-preset='classic'] & {
+    height: 48px;
+    border-top: 0.5px solid $line-color;
+
+    b.is-on {
+      height: 48px;
+      border-radius: 0;
+      box-shadow: inset 0 2px 0 $skeleton-strong;
+      color: $skeleton-strong;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preset-preview__card,
+  .preset-preview__button,
+  .preset-preview__field,
+  .preset-preview__tab-bar,
+  .preset-preview__thumb,
+  .preset-preview__chips u,
+  .preset-preview__content {
+    transition: border-radius 0.25s, box-shadow 0.25s, padding 0.25s;
+  }
+}
+
+.style-preset-redux-form-element {
+  .style-preset-redux-form-element__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .style-preset-redux-form-element__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+}

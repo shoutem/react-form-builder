@@ -17,12 +17,14 @@ import {
   ColorReduxFormElement,
   FontReduxFormElement,
   SelectReduxFormElement,
+  StylePresetReduxFormElement,
   FormContainer,
   SectionForm,
 } from '../components';
 import {
   PROPERTY_TYPES,
   PROPERTY_FORMATS,
+  PROPERTY_PRESENTATIONS,
   PROPERTY_REFERENCED_SCHEMAS,
 } from '../const';
 import t from '../i18n';
@@ -274,6 +276,19 @@ export function resolveFormElement(sectionProperty, schema, fields, options) {
   ) {
     const valueKey = 'dropdownValue';
     const enumOptions = getSchemaPropertyEnum(schema, propertyKey, valueKey);
+
+    if (schemaProperty.presentation === PROPERTY_PRESENTATIONS.STYLE_PRESET) {
+      const presetProps = {
+        elementId: propertyKey,
+        field: propertyField,
+        name: propertyTitle,
+        valueKey,
+        options: enumOptions,
+        localization,
+      };
+      return resolveReactComponent(StylePresetReduxFormElement, presetProps);
+    }
+
     const props = {
       elementId: propertyKey,
       field: propertyField,
