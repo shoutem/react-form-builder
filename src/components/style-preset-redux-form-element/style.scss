@@ -93,15 +93,12 @@ $option-background: #f6f6f4;
   white-space: nowrap;
 }
 
-.preset-option__points {
-  display: flex;
-  flex-direction: column;
+.preset-option__description {
   align-self: stretch;
-  gap: 3px;
-  margin: 0;
-  padding-left: 18px;
+  margin: -6px 0 0 30px;
   color: $option-muted;
   font-size: 13.5px;
+  line-height: 1.4;
 }
 
 // Builder chrome, not app look values: a fixed light sketch, so it is not

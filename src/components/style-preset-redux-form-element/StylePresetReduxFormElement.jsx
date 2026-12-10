@@ -15,19 +15,11 @@ const PRESET_COPY = {
   modern: {
     title: LOCALIZATION.STYLE_PRESET_MODERN_NAME,
     tag: LOCALIZATION.STYLE_PRESET_DEFAULT_TAG,
-    points: [
-      LOCALIZATION.STYLE_PRESET_MODERN_POINT_1,
-      LOCALIZATION.STYLE_PRESET_MODERN_POINT_2,
-      LOCALIZATION.STYLE_PRESET_MODERN_POINT_3,
-    ],
+    description: LOCALIZATION.STYLE_PRESET_MODERN_DESCRIPTION,
   },
   classic: {
     title: LOCALIZATION.STYLE_PRESET_CLASSIC_NAME,
-    points: [
-      LOCALIZATION.STYLE_PRESET_CLASSIC_POINT_1,
-      LOCALIZATION.STYLE_PRESET_CLASSIC_POINT_2,
-      LOCALIZATION.STYLE_PRESET_CLASSIC_POINT_3,
-    ],
+    description: LOCALIZATION.STYLE_PRESET_CLASSIC_DESCRIPTION,
   },
 };
 
@@ -91,17 +83,17 @@ export default class StylePresetReduxFormElement extends Component {
   }
 
   /**
-   * Renders one option card: a real radio input, the preset's name, its
-   * preview and a short list of what the preset does.
+   * Renders one option card: a real radio input, the preset's name, a short
+   * description and its preview.
    *
    * @param {string} preset The preset name.
    * @returns {JSX.Element}
    */
   renderOption(preset) {
     const { elementId, localization } = this.props;
-    const { title, tag, points } = PRESET_COPY[preset];
+    const { title, tag, description } = PRESET_COPY[preset];
     const titleId = `${elementId}-${preset}-title`;
-    const pointsId = `${elementId}-${preset}-points`;
+    const descriptionId = `${elementId}-${preset}-description`;
 
     return (
       <label className="preset-option" key={preset}>
@@ -113,7 +105,7 @@ export default class StylePresetReduxFormElement extends Component {
           checked={this.getSelectedPreset() === preset}
           onChange={this.handleChange}
           aria-labelledby={titleId}
-          aria-describedby={pointsId}
+          aria-describedby={descriptionId}
         />
         <div className="preset-option__body">
           <div className="preset-option__head">
@@ -125,12 +117,10 @@ export default class StylePresetReduxFormElement extends Component {
               <span className="preset-option__tag">{t(tag, localization)}</span>
             )}
           </div>
+          <p className="preset-option__description" id={descriptionId}>
+            {t(description, localization)}
+          </p>
           <PresetPreview preset={preset} />
-          <ul className="preset-option__points" id={pointsId}>
-            {_.map(points, point => (
-              <li key={point}>{t(point, localization)}</li>
-            ))}
-          </ul>
         </div>
       </label>
     );

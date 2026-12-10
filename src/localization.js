@@ -34,13 +34,9 @@ const NO_FILE = `${key}.no-file`;
 const DROPDOWN_EMPTY_PLACEHOLDER_LABEL = `${key}.dropdown-empty-placeholder-label`;
 const STYLE_PRESET_MODERN_NAME = `${key}.style-preset-modern-name`;
 const STYLE_PRESET_DEFAULT_TAG = `${key}.style-preset-default-tag`;
-const STYLE_PRESET_MODERN_POINT_1 = `${key}.style-preset-modern-point-1`;
-const STYLE_PRESET_MODERN_POINT_2 = `${key}.style-preset-modern-point-2`;
-const STYLE_PRESET_MODERN_POINT_3 = `${key}.style-preset-modern-point-3`;
+const STYLE_PRESET_MODERN_DESCRIPTION = `${key}.style-preset-modern-description`;
+const STYLE_PRESET_CLASSIC_DESCRIPTION = `${key}.style-preset-classic-description`;
 const STYLE_PRESET_CLASSIC_NAME = `${key}.style-preset-classic-name`;
-const STYLE_PRESET_CLASSIC_POINT_1 = `${key}.style-preset-classic-point-1`;
-const STYLE_PRESET_CLASSIC_POINT_2 = `${key}.style-preset-classic-point-2`;
-const STYLE_PRESET_CLASSIC_POINT_3 = `${key}.style-preset-classic-point-3`;
 
 export default {
   ADD_MORE,
@@ -77,11 +73,7 @@ export default {
   DROPDOWN_EMPTY_PLACEHOLDER_LABEL,
   STYLE_PRESET_MODERN_NAME,
   STYLE_PRESET_DEFAULT_TAG,
-  STYLE_PRESET_MODERN_POINT_1,
-  STYLE_PRESET_MODERN_POINT_2,
-  STYLE_PRESET_MODERN_POINT_3,
   STYLE_PRESET_CLASSIC_NAME,
-  STYLE_PRESET_CLASSIC_POINT_1,
-  STYLE_PRESET_CLASSIC_POINT_2,
-  STYLE_PRESET_CLASSIC_POINT_3,
+  STYLE_PRESET_MODERN_DESCRIPTION,
+  STYLE_PRESET_CLASSIC_DESCRIPTION,
 };

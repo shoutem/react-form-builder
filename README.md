@@ -27,4 +27,4 @@ A property can name a `presentation` next to its `format` to be drawn in another
 
 | `format` | `presentation` | Field |
 | --- | --- | --- |
-| `dropdown` | `style-preset` | Option cards with a phone-shaped preview for the `modern` and `classic` options. Saves `{ "dropdownValue": "<option>" }`, like the dropdown. |
+| `dropdown` | `style-preset` | Option cards with a short description and a phone-shaped preview for the `modern` and `classic` options. Saves `{ "dropdownValue": "<option>" }`, like the dropdown. |

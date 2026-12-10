@@ -34,12 +34,8 @@
     "dropdown-empty-placeholder-label": "Select",
     "style-preset-modern-name": "Modern",
     "style-preset-default-tag": "Default",
-    "style-preset-modern-point-1": "Content sits in cards with soft shadows",
-    "style-preset-modern-point-2": "Pill-shaped buttons and chips",
-    "style-preset-modern-point-3": "Tab bar floats above the content",
-    "style-preset-classic-name": "Classic",
-    "style-preset-classic-point-1": "Full-width rows separated by lines",
-    "style-preset-classic-point-2": "Slightly rounded buttons and fields",
-    "style-preset-classic-point-3": "Tab bar docked to the bottom edge"
+    "style-preset-modern-description": "A fresh look with rounded cards, soft shadows and a floating tab bar.",
+    "style-preset-classic-description": "The familiar Shoutem look with full-width rows and a tab bar at the bottom.",
+    "style-preset-classic-name": "Classic"
   }
 }
