@@ -118,8 +118,10 @@ $screen-background: #f1f5fc;
   --button-radius: 999px;
   --shadow-strength: 1;
   --inset: 10px;
-  --gap: 8px;
+  --gap: 7px;
   --keyline: 0.5px;
+  // Modern rows are a little smaller so the button clears the floating tab bar.
+  --thumb-size: 3.8em;
 
   position: relative;
   box-sizing: content-box;
@@ -157,6 +159,7 @@ $screen-background: #f1f5fc;
     --inset: 0px;
     --gap: 0px;
     --keyline: 0px;
+    --thumb-size: 4.6em;
   }
 }
 
@@ -255,8 +258,8 @@ $screen-background: #f1f5fc;
 
 .preset-preview__thumb {
   flex: none;
-  width: 4.6em;
-  height: 4.6em;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
   border-radius: var(--media-radius);
   background: $skeleton-light;
 }
@@ -381,8 +384,32 @@ $screen-background: #f1f5fc;
   }
 }
 
+.preset-preview__form {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+
+  [data-preset='classic'] & {
+    padding: 10px;
+  }
+}
+
+.preset-preview__button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 3.1em;
+  border-radius: var(--button-radius);
+  background: $skeleton-strong;
+
+  .preset-preview__bar {
+    background: $paper-color;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .preset-preview__card,
+  .preset-preview__button,
   .preset-preview__tab-bar,
   .preset-preview__thumb,
   .preset-preview__chips u,
