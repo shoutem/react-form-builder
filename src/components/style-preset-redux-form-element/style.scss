@@ -330,41 +330,6 @@ $screen-background: #f1f5fc;
   }
 }
 
-.preset-preview__form {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 8px;
-
-  [data-preset='classic'] & {
-    padding: 10px;
-  }
-}
-
-.preset-preview__field {
-  display: flex;
-  flex: none;
-  align-items: center;
-  height: 3.1em;
-  padding: 0 0.9em;
-  border: 1px solid $line-color;
-  border-radius: var(--control-radius);
-  background: $paper-color;
-}
-
-.preset-preview__button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  height: 3.1em;
-  border-radius: var(--button-radius);
-  background: $skeleton-strong;
-
-  .preset-preview__bar {
-    background: $paper-color;
-  }
-}
-
 .preset-preview__tab-bar {
   display: flex;
   flex: none;
@@ -421,8 +386,6 @@ $screen-background: #f1f5fc;
 
 @media (prefers-reduced-motion: no-preference) {
   .preset-preview__card,
-  .preset-preview__button,
-  .preset-preview__field,
   .preset-preview__tab-bar,
   .preset-preview__thumb,
   .preset-preview__chips u,

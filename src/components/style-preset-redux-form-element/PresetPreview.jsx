@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 /**
  * A skeleton sketch of an app screen in a phone frame, drawn with the shapes
- * of one style preset: cards or flat rows, chips, fields, buttons and the tab
+ * of one style preset: cards or flat rows, chips, settings rows and the tab
  * bar. It is decorative (hidden from assistive technology) and shows shapes
  * only, so it never depends on the app's colors.
  *
@@ -81,14 +81,6 @@ export default function PresetPreview({ preset }) {
                 />
               </span>
               <i className="preset-preview__radio" />
-            </div>
-          </div>
-          <div className="preset-preview__form">
-            <div className="preset-preview__field">
-              <i className="preset-preview__bar" style={{ width: '45%' }} />
-            </div>
-            <div className="preset-preview__button">
-              <i className="preset-preview__bar" style={{ width: '34%' }} />
             </div>
           </div>
         </div>
