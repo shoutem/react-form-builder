@@ -31,6 +31,11 @@
     "invalid-min-length-message": "Minimum {{minLength}} characters required",
     "invalid-url-message": "Invalid URL provided",
     "no-file": "No file.",
-    "dropdown-empty-placeholder-label": "Select"
+    "dropdown-empty-placeholder-label": "Select",
+    "style-preset-modern-name": "Modern",
+    "style-preset-default-tag": "Default",
+    "style-preset-modern-description": "A fresh look with rounded cards, soft shadows and a floating tab bar.",
+    "style-preset-classic-description": "The familiar Shoutem look with full-width rows and a tab bar at the bottom.",
+    "style-preset-classic-name": "Classic"
   }
 }

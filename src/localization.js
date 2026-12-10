@@ -32,6 +32,11 @@ const INVALID_MIN_LENGTH_MESSAGE = `${key}.invalid-min-length-message`;
 const INVALID_URL_MESSAGE = `${key}.invalid-url-message`;
 const NO_FILE = `${key}.no-file`;
 const DROPDOWN_EMPTY_PLACEHOLDER_LABEL = `${key}.dropdown-empty-placeholder-label`;
+const STYLE_PRESET_MODERN_NAME = `${key}.style-preset-modern-name`;
+const STYLE_PRESET_DEFAULT_TAG = `${key}.style-preset-default-tag`;
+const STYLE_PRESET_MODERN_DESCRIPTION = `${key}.style-preset-modern-description`;
+const STYLE_PRESET_CLASSIC_DESCRIPTION = `${key}.style-preset-classic-description`;
+const STYLE_PRESET_CLASSIC_NAME = `${key}.style-preset-classic-name`;
 
 export default {
   ADD_MORE,
@@ -66,4 +71,9 @@ export default {
   INVALID_COLOR,
   NO_FILE,
   DROPDOWN_EMPTY_PLACEHOLDER_LABEL,
+  STYLE_PRESET_MODERN_NAME,
+  STYLE_PRESET_DEFAULT_TAG,
+  STYLE_PRESET_CLASSIC_NAME,
+  STYLE_PRESET_MODERN_DESCRIPTION,
+  STYLE_PRESET_CLASSIC_DESCRIPTION,
 };

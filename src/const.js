@@ -26,6 +26,12 @@ export const PROPERTY_FORMATS = {
   FONT: 'font',
 };
 
+// How a property is drawn when its format has more than one look. A form
+// builder that does not know the value draws the format's plain field.
+export const PROPERTY_PRESENTATIONS = {
+  STYLE_PRESET: 'style-preset',
+};
+
 export const PROPERTY_REFERENCED_SCHEMAS = {
   IMAGE_ATTACHMENT: 'shoutem.core.image-attachments',
   VIDEO_ATTACHMENT: 'shoutem.core.video-attachments',

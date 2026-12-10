@@ -15,3 +15,4 @@ export { default as FormContainer } from './form-container';
 export { default as ColorReduxFormElement } from './color-redux-form-element';
 export { default as SelectReduxFormElement } from './select-redux-form-element';
 export { default as FontReduxFormElement } from './font-redux-form-element';
+export { default as StylePresetReduxFormElement } from './style-preset-redux-form-element';
