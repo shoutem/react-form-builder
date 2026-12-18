@@ -1,12 +1,15 @@
-$option-accent: #2f6fde;
-$option-accent-soft: #e6eefc;
+$option-accent: #3d7cff;
+$option-accent-soft: #e8f0ff;
 $option-line: #dfe0dc;
 $option-muted: #62666d;
 $option-background: #f6f6f4;
+// Shoutem Blue: the same blue marks the Professional plan in the Builder.
+$plan-color: #3d7cff;
 
 .preset-option {
   position: relative;
-  display: block;
+  // Flex, so the card fills the row height and both cards end level.
+  display: flex;
   min-width: 0;
   margin: 0;
   font-weight: 400;
@@ -49,7 +52,9 @@ $option-background: #f6f6f4;
 
 .preset-option__body {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-width: 0;
   align-items: center;
   gap: 14px;
   padding: 18px 16px 16px;
@@ -93,328 +98,125 @@ $option-background: #f6f6f4;
   white-space: nowrap;
 }
 
-.preset-option__description {
+.preset-option__tag {
+  &.is-plan {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-color: transparent;
+    background: $plan-color;
+    color: #fff;
+  }
+}
+
+.preset-option__lock {
+  flex: none;
+}
+
+.preset-option__details {
   align-self: stretch;
   margin: -6px 0 0 30px;
+}
+
+.preset-option__description {
+  margin: 0;
   color: $option-muted;
   font-size: 13.5px;
   line-height: 1.4;
 }
 
-// Builder chrome, not app look values: a fixed light sketch, so it is not
-// driven by design values.
-$frame-color: #7f8081;
-$line-color: #dfe0dc;
-$paper-color: #fff;
-$skeleton-light: #d5e3fa;
-$skeleton-strong: #9cbcf1;
-$screen-background: #f1f5fc;
+.preset-option__points {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preset-option__point {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.preset-option__tick {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba($option-accent, 0.12);
+  color: $option-accent;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+}
+
+// Builder chrome, not app look values: a fixed dark phone frame around a
+// screenshot, so it is not driven by design values.
+$phone-frame: #0c1526;
 
 .preset-preview {
-  // Shape values, Modern first; the Classic block below overrides them.
-  --surface-radius: 14px;
-  --media-radius: 10px;
-  --control-radius: 11px;
-  --button-radius: 999px;
-  --shadow-strength: 1;
-  --inset: 10px;
-  --gap: 7px;
-  --keyline: 0.5px;
-  // Modern rows are a little smaller so the button clears the floating tab bar.
-  --thumb-size: 3.8em;
-
   position: relative;
-  box-sizing: content-box;
-  flex: none;
-  width: 220px;
-  overflow: hidden;
-  border: 7px solid $frame-color;
-  border-radius: 34px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-  background: $screen-background;
-  color: $skeleton-light;
-  font-size: 11px;
-  line-height: 1.35;
-
-  // The phone notch.
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: 3;
-    top: 6px;
-    left: 50%;
-    width: 64px;
-    height: 16px;
-    margin-left: -32px;
-    border-radius: 10px;
-    background: $frame-color;
-  }
-
-  &[data-preset='classic'] {
-    --surface-radius: 2px;
-    --media-radius: 2px;
-    --control-radius: 5px;
-    --button-radius: 5px;
-    --shadow-strength: 0;
-    --inset: 0px;
-    --gap: 0px;
-    --keyline: 0px;
-    --thumb-size: 4.6em;
-  }
-}
-
-// iPhone proportions.
-.preset-preview__screen {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  aspect-ratio: 9 / 19.5;
-  overflow: hidden;
-}
-
-.preset-preview__bar {
-  display: block;
-  height: 0.7em;
-  border-radius: 99px;
-  background: $skeleton-light;
-
-  &.is-strong {
-    background: $skeleton-strong;
-  }
-}
-
-.preset-preview__header {
+  // Own stacking context, so the tilted side phones never paint over anything
+  // outside the card.
+  isolation: isolate;
   display: flex;
   flex: none;
-  align-items: center;
   justify-content: center;
-  height: 58px;
-  padding-top: 24px;
-  border-bottom: 0.5px solid $line-color;
-  background: $paper-color;
-}
+  width: 128px;
+  // Free space of the card: centred vertically and horizontally.
+  margin: auto;
 
-.preset-preview__content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--gap);
-  min-height: 0;
-  padding: var(--inset);
-  overflow: hidden;
-
-  [data-preset='modern'] > .preset-preview__screen > & {
-    padding-bottom: 64px;
+  &[data-preset='modern'] {
+    width: 258px;
   }
 }
 
-.preset-preview__card {
-  flex: none;
-  min-width: 0;
-  overflow: hidden;
-  border: var(--keyline) solid $line-color;
-  border-radius: var(--surface-radius);
-  background: $paper-color;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, calc(0.09 * var(--shadow-strength)));
-
-  [data-preset='classic'] & {
-    border-bottom: 0.5px solid $line-color;
-  }
-}
-
-.preset-preview__chips {
-  display: flex;
-  flex: none;
-  gap: 6px;
-
-  u {
-    width: 3.8em;
-    height: 1.8em;
-    border: 0.5px solid $line-color;
-    border-radius: var(--button-radius);
-    background: $paper-color;
-    font-size: 0.9em;
-    text-decoration: none;
-
-    &.is-on {
-      border-color: $skeleton-strong;
-      background: $skeleton-strong;
-    }
-  }
-
-  [data-preset='classic'] & {
-    padding: 8px 10px;
-    border-bottom: 0.5px solid $line-color;
-    background: $paper-color;
-  }
-}
-
-.preset-preview__item {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 0.55em;
-}
-
-.preset-preview__thumb {
-  flex: none;
-  width: var(--thumb-size);
-  height: var(--thumb-size);
-  border-radius: var(--media-radius);
-  background: $skeleton-light;
-}
-
-.preset-preview__lines {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.6em;
-  min-width: 0;
-}
-
-.preset-preview__settings {
-  > div {
-    display: flex;
-    align-items: center;
-    gap: 0.8em;
-    padding: 0.75em 0.9em;
-  }
-
-  > div + div {
-    border-top: 0.5px solid $line-color;
-  }
-
-  span {
-    flex: 1;
-  }
-}
-
-.preset-preview__switch {
-  display: flex;
-  flex: none;
-  justify-content: flex-end;
-  width: 2.9em;
-  height: 1.7em;
-  padding: 0.18em;
-  border-radius: 999px;
-  background: $skeleton-strong;
-
-  &::after {
-    content: '';
-    width: 1.34em;
-    height: 1.34em;
-    border-radius: 50%;
-    background: $paper-color;
-  }
-}
-
-.preset-preview__radio {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 1.5em;
-  height: 1.5em;
-  border: 1.5px solid $skeleton-light;
-  border-radius: 50%;
-
-  &.is-on {
-    border-color: $skeleton-strong;
-
-    &::after {
-      content: '';
-      width: 0.75em;
-      height: 0.75em;
-      border-radius: 50%;
-      background: $skeleton-strong;
-    }
-  }
-}
-
-.preset-preview__tab-bar {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-around;
-  background: $paper-color;
-  color: $skeleton-light;
-  font-size: 1.35em;
-
-  b {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 32px;
-    border-radius: 999px;
-    font-weight: 400;
-  }
-
-  i {
-    width: 0.8em;
-    height: 0.8em;
-    border-radius: 3px;
-    background: currentColor;
-  }
+.preset-preview__phone {
+  position: relative;
+  z-index: 1;
+  width: 128px;
+  padding: 4px;
+  border-radius: 22px;
+  background: $phone-frame;
+  box-shadow: 0 10px 22px -14px rgba(20, 16, 40, 0.55);
 
   [data-preset='modern'] & {
+    width: 120px;
+  }
+
+  &.is-side-left,
+  &.is-side-right {
     position: absolute;
-    right: 14px;
-    bottom: 12px;
-    left: 14px;
-    height: 42px;
-    border: 0.5px solid $line-color;
-    border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-
-    b.is-on {
-      background: #f3f7fd;
-      color: $skeleton-strong;
-    }
+    z-index: 0;
+    bottom: 8px;
+    width: 100px;
+    border-radius: 19px;
   }
 
-  [data-preset='classic'] & {
-    height: 48px;
-    border-top: 0.5px solid $line-color;
+  &.is-side-left {
+    left: 17px;
+    transform: rotate(-5deg);
+    transform-origin: bottom left;
+  }
 
-    b.is-on {
-      height: 48px;
-      border-radius: 0;
-      box-shadow: inset 0 2px 0 $skeleton-strong;
-      color: $skeleton-strong;
-    }
+  &.is-side-right {
+    right: 17px;
+    transform: rotate(5deg);
+    transform-origin: bottom right;
   }
 }
 
-.preset-preview__form {
-  display: flex;
-  flex: none;
-  flex-direction: column;
+.preset-preview__image {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
 
-  [data-preset='classic'] & {
-    padding: 10px;
-  }
-}
-
-.preset-preview__button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  height: 3.1em;
-  border-radius: var(--button-radius);
-  background: $skeleton-strong;
-
-  .preset-preview__bar {
-    background: $paper-color;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .preset-preview__card,
-  .preset-preview__button,
-  .preset-preview__tab-bar,
-  .preset-preview__thumb,
-  .preset-preview__chips u,
-  .preset-preview__content {
-    transition: border-radius 0.25s, box-shadow 0.25s, padding 0.25s;
+  .is-side-left &,
+  .is-side-right & {
+    border-radius: 15px;
   }
 }
 
@@ -436,4 +238,8 @@ $screen-background: #f1f5fc;
     clip: rect(0, 0, 0, 0);
     border: 0;
   }
+}
+
+.style-preset-redux-form-element__notice {
+  margin-top: 12px;
 }

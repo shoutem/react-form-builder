@@ -1,11 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import classicHome from './assets/classic-home.jpg';
+import modernHome from './assets/modern-home.jpg';
+import modernWidgets from './assets/modern-widgets.jpg';
+import modernDetails from './assets/modern-details.jpg';
+
+const SCREENSHOTS = {
+  classic: [{ src: classicHome }],
+  modern: [
+    { src: modernWidgets, side: 'left' },
+    { src: modernHome },
+    { src: modernDetails, side: 'right' },
+  ],
+};
 
 /**
- * A skeleton sketch of an app screen in a phone frame, drawn with the shapes
- * of one style preset: cards or flat rows, chips, settings rows, a button and
- * the tab bar. It is decorative (hidden from assistive technology) and shows shapes
- * only, so it never depends on the app's colors.
+ * Real app screenshots in dark phone frames. Classic shows one phone, Modern
+ * shows three: the home screen in front with a widgets screen and a details
+ * screen tilted behind it. It is decorative (hidden from assistive
+ * technology), so the images have an empty alt.
  *
  * @param {string} preset The preset to draw, `modern` or `classic`.
  * @returns {JSX.Element}
@@ -13,97 +27,16 @@ import PropTypes from 'prop-types';
 export default function PresetPreview({ preset }) {
   return (
     <div className="preset-preview" data-preset={preset} aria-hidden="true">
-      <div className="preset-preview__screen">
-        <div className="preset-preview__header">
-          <i
-            className="preset-preview__bar is-strong"
-            style={{ width: '30%' }}
-          />
+      {SCREENSHOTS[preset].map(({ src, side }) => (
+        <div
+          key={src}
+          className={classNames('preset-preview__phone', {
+            [`is-side-${side}`]: !!side,
+          })}
+        >
+          <img className="preset-preview__image" src={src} alt="" />
         </div>
-        <div className="preset-preview__content">
-          <div className="preset-preview__chips">
-            <u className="is-on" />
-            <u />
-            <u />
-          </div>
-          <div className="preset-preview__card preset-preview__item">
-            <div className="preset-preview__thumb" />
-            <div className="preset-preview__lines">
-              <i
-                className="preset-preview__bar is-strong"
-                style={{ width: '85%' }}
-              />
-              <i
-                className="preset-preview__bar is-strong"
-                style={{ width: '55%' }}
-              />
-              <i className="preset-preview__bar" style={{ width: '35%' }} />
-            </div>
-          </div>
-          <div className="preset-preview__card preset-preview__item">
-            <div className="preset-preview__thumb" />
-            <div className="preset-preview__lines">
-              <i
-                className="preset-preview__bar is-strong"
-                style={{ width: '70%' }}
-              />
-              <i
-                className="preset-preview__bar is-strong"
-                style={{ width: '60%' }}
-              />
-              <i className="preset-preview__bar" style={{ width: '30%' }} />
-            </div>
-          </div>
-          <div className="preset-preview__card preset-preview__settings">
-            <div>
-              <span>
-                <i
-                  className="preset-preview__bar is-strong"
-                  style={{ width: '50%' }}
-                />
-              </span>
-              <i className="preset-preview__switch" />
-            </div>
-            <div>
-              <span>
-                <i
-                  className="preset-preview__bar is-strong"
-                  style={{ width: '40%' }}
-                />
-              </span>
-              <i className="preset-preview__radio is-on" />
-            </div>
-            <div>
-              <span>
-                <i
-                  className="preset-preview__bar is-strong"
-                  style={{ width: '46%' }}
-                />
-              </span>
-              <i className="preset-preview__radio" />
-            </div>
-          </div>
-          <div className="preset-preview__form">
-            <div className="preset-preview__button">
-              <i className="preset-preview__bar" style={{ width: '34%' }} />
-            </div>
-          </div>
-        </div>
-        <div className="preset-preview__tab-bar">
-          <b className="is-on">
-            <i />
-          </b>
-          <b>
-            <i />
-          </b>
-          <b>
-            <i />
-          </b>
-          <b>
-            <i />
-          </b>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

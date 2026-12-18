@@ -284,6 +284,9 @@ export function resolveFormElement(sectionProperty, schema, fields, options) {
         name: propertyTitle,
         valueKey,
         options: enumOptions,
+        onSelect: _.get(options, 'stylePreset.onSelect'),
+        lockedPresets: _.get(options, 'stylePreset.lockedPresets'),
+        renderNotice: _.get(options, 'stylePreset.renderNotice'),
         localization,
       };
       return resolveReactComponent(StylePresetReduxFormElement, presetProps);

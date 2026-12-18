@@ -36,6 +36,10 @@ const STYLE_PRESET_MODERN_NAME = `${key}.style-preset-modern-name`;
 const STYLE_PRESET_DEFAULT_TAG = `${key}.style-preset-default-tag`;
 const STYLE_PRESET_MODERN_DESCRIPTION = `${key}.style-preset-modern-description`;
 const STYLE_PRESET_CLASSIC_DESCRIPTION = `${key}.style-preset-classic-description`;
+const STYLE_PRESET_PLAN_TAG = `${key}.style-preset-plan-tag`;
+const STYLE_PRESET_MODERN_POINT_SCREENS = `${key}.style-preset-modern-point-screens`;
+const STYLE_PRESET_MODERN_POINT_MENUS = `${key}.style-preset-modern-point-menus`;
+const STYLE_PRESET_MODERN_POINT_CARRY_OVER = `${key}.style-preset-modern-point-carry-over`;
 const STYLE_PRESET_CLASSIC_NAME = `${key}.style-preset-classic-name`;
 
 export default {
@@ -76,4 +80,8 @@ export default {
   STYLE_PRESET_CLASSIC_NAME,
   STYLE_PRESET_MODERN_DESCRIPTION,
   STYLE_PRESET_CLASSIC_DESCRIPTION,
+  STYLE_PRESET_PLAN_TAG,
+  STYLE_PRESET_MODERN_POINT_SCREENS,
+  STYLE_PRESET_MODERN_POINT_MENUS,
+  STYLE_PRESET_MODERN_POINT_CARRY_OVER,
 };

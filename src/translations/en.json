@@ -34,7 +34,11 @@
     "dropdown-empty-placeholder-label": "Select",
     "style-preset-modern-name": "Modern",
     "style-preset-default-tag": "Default",
-    "style-preset-modern-description": "A fresh look with rounded cards, soft shadows and a floating tab bar.",
+    "style-preset-modern-description": "A complete redesign of your app, for a cleaner, more premium look.",
+    "style-preset-plan-tag": "Professional plan",
+    "style-preset-modern-point-screens": "Every screen redesigned: lists, details, players, login",
+    "style-preset-modern-point-menus": "New menu styles, whichever navigation your app uses",
+    "style-preset-modern-point-carry-over": "Your content, colours and fonts carry over",
     "style-preset-classic-description": "The familiar Shoutem look with full-width rows and a tab bar at the bottom.",
     "style-preset-classic-name": "Classic"
   }
