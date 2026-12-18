@@ -28,7 +28,10 @@ export const PROPERTY_FORMATS = {
 
 // How a property is drawn when its format has more than one look. A form
 // builder that does not know the value draws the format's plain field.
+// `style-preset` is an older name for `option-cards`, kept for schemas that
+// already use it.
 export const PROPERTY_PRESENTATIONS = {
+  OPTION_CARDS: 'option-cards',
   STYLE_PRESET: 'style-preset',
 };
 

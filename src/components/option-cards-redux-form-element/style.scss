@@ -1,0 +1,182 @@
+$option-accent: #3d7cff;
+$option-accent-soft: #e8f0ff;
+$option-line: #dfe0dc;
+$option-muted: #62666d;
+$option-background: #f6f6f4;
+
+.option-card {
+  position: relative;
+  // Flex, so the card fills the row height and all cards end level.
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+
+  // A real radio, hidden visually but still focusable and announced.
+  .option-card__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-card__input:disabled ~ .option-card__body {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .option-card__input:checked ~ .option-card__body {
+    border-color: $option-accent;
+    background: $option-accent-soft;
+  }
+
+  .option-card__input:checked ~ .option-card__body .option-card__dot {
+    border-color: $option-accent;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $option-accent;
+    }
+  }
+
+  .option-card__input:focus-visible ~ .option-card__body {
+    outline: 2px solid $option-accent;
+    outline-offset: 2px;
+  }
+}
+
+.option-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px 16px;
+  border: 1.5px solid $option-line;
+  border-radius: 14px;
+  background: $option-background;
+}
+
+.option-card__head {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 10px;
+}
+
+.option-card__dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid $option-muted;
+  border-radius: 50%;
+}
+
+.option-card__title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.option-card__tag {
+  padding: 2px 9px;
+  border: 1px solid $option-line;
+  border-radius: 999px;
+  background: #fff;
+  color: $option-muted;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.is-highlighted {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-color: transparent;
+    background: $option-accent;
+    color: #fff;
+  }
+}
+
+.option-card__lock {
+  flex: none;
+}
+
+.option-card__details {
+  align-self: stretch;
+  margin: -6px 0 0 30px;
+}
+
+.option-card__description {
+  margin: 0;
+  color: $option-muted;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.option-card__points {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option-card__point {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.option-card__tick {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba($option-accent, 0.12);
+  color: $option-accent;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+}
+
+// The host's preview sits in the free space of the card, centred.
+.option-card__preview {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  margin: auto;
+}
+
+.option-cards-redux-form-element {
+  .option-cards-redux-form-element__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .option-cards-redux-form-element__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+}
+
+.option-cards-redux-form-element__notice {
+  margin-top: 12px;
+}

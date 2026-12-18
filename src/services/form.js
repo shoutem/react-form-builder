@@ -17,7 +17,7 @@ import {
   ColorReduxFormElement,
   FontReduxFormElement,
   SelectReduxFormElement,
-  StylePresetReduxFormElement,
+  OptionCardsReduxFormElement,
   FormContainer,
   SectionForm,
 } from '../components';
@@ -277,16 +277,26 @@ export function resolveFormElement(sectionProperty, schema, fields, options) {
     const valueKey = 'dropdownValue';
     const enumOptions = getSchemaPropertyEnum(schema, propertyKey, valueKey);
 
-    if (schemaProperty.presentation === PROPERTY_PRESENTATIONS.STYLE_PRESET) {
-      const presetProps = {
+    if (
+      schemaProperty.presentation === PROPERTY_PRESENTATIONS.OPTION_CARDS ||
+      schemaProperty.presentation === PROPERTY_PRESENTATIONS.STYLE_PRESET
+    ) {
+      // The host's content and handlers for this property's cards.
+      const cardOptions = _.get(options, ['optionCards', propertyKey], {});
+      const cardProps = {
         elementId: propertyKey,
         field: propertyField,
         name: propertyTitle,
         valueKey,
         options: enumOptions,
-        localization,
+        content: cardOptions.content,
+        order: cardOptions.order,
+        defaultValue: cardOptions.defaultValue,
+        onSelect: cardOptions.onSelect,
+        lockedOptions: cardOptions.lockedOptions,
+        renderNotice: cardOptions.renderNotice,
       };
-      return resolveReactComponent(StylePresetReduxFormElement, presetProps);
+      return resolveReactComponent(OptionCardsReduxFormElement, cardProps);
     }
 
     const props = {
